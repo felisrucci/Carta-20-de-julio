@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#eeeeec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE warm, proud, plain: a Colombian family place in the Microcentro, told in the voice of its printed carta
    IDEA the restaurant's own carta grown into a site: same speckled paper, same coffee branches, Bodoni titles in thin green boxes
@@ -59,7 +59,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cta{flex:none;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px;background:var(--green);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer}
 .cta .ic{width:19px;height:19px}
 /* shared section frame */
-.sec{position:relative;padding:60px max(16px,5vw) 10px}
+.sec{position:relative;padding:clamp(84px,9vw,112px) max(16px,5vw) 10px;overflow-x:clip}
+.sec>.in{position:relative;z-index:1}
+.sb{--w:min(25vw,215px)}
+.box{background:rgba(240,240,238,.88)}
 .in{max-width:1100px;margin:0 auto}
 .hd{text-align:center;margin-bottom:28px}
 .box{display:inline-block;border:2.5px solid var(--green);padding:6px 18px 5px;margin:0;font:400 clamp(21px,5.6vw,28px)/1.15 "Bodoni Moda",Georgia,serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
@@ -78,6 +81,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .status i{width:10px;height:10px;border-radius:50%;background:#9a9a9a;flex:none}
 .status.open i{background:#2e9b48;box-shadow:0 0 0 4px rgba(46,155,72,.18)}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+@media (max-width:599px){.hero .cg{--cgw:min(52vw,330px)}.acts{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin-inline:auto}.acts .btn{padding:0 10px}.acts .btn:last-child{grid-column:1/-1}}
 .table{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:1180px;margin:34px auto 0;padding:14px 18px 26px}
 .table::-webkit-scrollbar{display:none}
 .table .print{flex:0 0 min(58vw,230px);scroll-snap-align:center}
@@ -100,9 +104,27 @@ button,input,select,textarea{font:inherit;color:inherit}
 .knot span{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;background:#fff;border:2.5px solid var(--green);font:400 30px/1 "Bodoni Moda",Georgia,serif;box-shadow:0 6px 14px rgba(40,40,30,.12)}
 .knot small{display:block;font:700 11px/1 "Open Sans",sans-serif;letter-spacing:.1em;margin-top:4px;color:var(--red)}
 @media (min-width:760px){.knot{margin:0 -16px;position:relative;z-index:1}}
-.story{max-width:66ch;margin:30px auto 0}
+.story{max-width:66ch;margin:34px auto 0}
+@media (min-width:860px){.story{max-width:940px;columns:2;column-gap:52px}.story p{break-inside:avoid}}
 .story p{margin:0 0 14px;font-size:16.5px}
-.story .q{font:italic 400 clamp(20px,4.6vw,25px)/1.4 "Bodoni Moda",Georgia,serif;text-align:center;margin:26px 0 6px}
+/* full-bleed mural band */
+.mural{position:relative;margin-top:clamp(64px,8vw,96px);height:clamp(350px,40vw,480px);border-block:2.5px solid var(--green);overflow:hidden;background:#cfd6c8}
+.mural img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.mural blockquote{position:absolute;left:50%;bottom:clamp(18px,4vw,40px);transform:translateX(-50%);width:min(88%,560px);margin:0;padding:16px 22px 14px;background:rgba(240,240,238,.94);border:2.5px solid var(--green);text-align:center;box-shadow:0 10px 24px rgba(20,30,15,.22)}
+.mural blockquote p{margin:0;font:italic 400 clamp(20px,4.6vw,28px)/1.3 "Bodoni Moda",Georgia,serif;text-wrap:balance}
+.mural blockquote footer{margin-top:6px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+@media (min-width:900px){.mural blockquote{left:auto;right:6vw;transform:none;width:440px;text-align:left}}
+/* chalkboard band for the daily menu, like the board on the sidewalk */
+.chalk{position:relative;margin-top:clamp(70px,8vw,100px);background:#2a2f2c url("fotos/pizarron.jpg") 0 0/400px 400px;color:#f1eee4;padding:clamp(44px,6vw,64px) max(16px,5vw);border-block:12px solid #6f4727;border-image:linear-gradient(90deg,#6a4224,#8c5b33 18%,#5f3b1f 37%,#93623a 55%,#6a4224 74%,#875733) 12;box-shadow:inset 0 0 60px rgba(0,0,0,.45)}
+.chalk .cin{max-width:620px;margin:0 auto;text-align:center}
+.cbox{display:inline-block;margin:0;border:2px solid rgba(241,238,228,.85);padding:6px 18px 5px;font:400 clamp(22px,5.6vw,30px)/1.15 "Bodoni Moda",Georgia,serif;text-transform:uppercase;letter-spacing:.07em;color:#f6f3ea}
+.hand{margin:16px 0 0;font:500 clamp(22px,5.6vw,27px)/1.25 Caveat,cursive;color:#e9e4d6}
+.clist{list-style:none;margin:14px auto 0;padding:0;max-width:440px;text-align:left}
+.clist li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1.5px dashed rgba(241,238,228,.28);font:700 clamp(25px,6.4vw,31px)/1.15 Caveat,cursive;color:#fbf8ef}
+.clist li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#d65a63;box-shadow:0 0 0 2px rgba(214,90,99,.25);transform:translateY(-3px)}
+.clist small{margin-left:auto;font:500 19px/1 Caveat,cursive;color:#cfc9b8;white-space:nowrap}
+.chalk .when{margin:18px 0 22px;font:500 21px/1.3 Caveat,cursive;color:#f2c94c}
+.chalk .btn.g{border-color:#6ea153}
 /* esencia */
 .ess{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .ess article{display:flex;flex-direction:column}
@@ -112,20 +134,26 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ess p,.vals p{margin:0;color:var(--ink2);font-size:15px}
 .logoph{display:grid;place-items:center;aspect-ratio:1/1;background:#fff}
 .logoph svg{width:82%;height:82%}
-.vals{margin-top:44px;border-top:2.5px solid var(--green);padding-top:26px;display:grid;gap:18px 30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.vals{margin-top:52px;border-top:2.5px solid var(--green);padding-top:28px;display:grid;gap:18px 26px}
+@media (min-width:900px){.vals{grid-template-columns:repeat(5,minmax(0,1fr))}.vals>div{grid-template-columns:1fr!important;grid-template-rows:none!important;align-content:start;justify-items:center;text-align:center}.vals .ic,.vals .flags{grid-row:auto!important;margin-bottom:8px}}
 .vals>div{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:2px 14px;align-content:start}
-.vals .ic{grid-row:span 2;width:34px;height:34px;color:var(--greenT);stroke-width:1.7}
-.vals-h{grid-column:1/-1;margin:0;text-align:center;font:400 clamp(20px,5vw,24px)/1.2 "Bodoni Moda",Georgia,serif;text-transform:uppercase;letter-spacing:.06em}
+.vals .ic{grid-row:span 2;width:40px;height:40px;color:var(--greenT);stroke-width:1.6}
+.flags{grid-row:span 2;display:flex;gap:4px;align-items:center;height:40px}
+.flags i{display:block;width:19px;height:13px;outline:1px solid rgba(0,0,0,.25)}
+.flags .co{background:linear-gradient(#fcd116 0 50%,#003893 50% 75%,#ce1126 75%)}
+.flags .ar{background:linear-gradient(#74acdf 0 33.3%,#fff 33.3% 66.6%,#74acdf 66.6%)}
+.vals .vals-h{grid-column:1/-1;margin:0;text-align:center;font-weight:400;font:400 clamp(20px,5vw,24px)/1.2 "Bodoni Moda",Georgia,serif;text-transform:uppercase;letter-spacing:.06em}
 .vals-n{grid-column:1/-1;margin:-10px 0 8px;text-align:center;font-size:14px;color:var(--soft);font-style:italic}
 /* recorrido */
-.route{position:relative;display:flex;justify-content:space-between;margin:6px auto 0;max-width:820px;padding:0 4px}
-.route::before{content:"";position:absolute;left:28px;right:28px;top:21px;height:6px;background:repeating-linear-gradient(90deg,var(--green) 0 18px,transparent 18px 26px);border-radius:3px}
+.route{--d:clamp(50px,13.5vw,68px);position:relative;display:flex;justify-content:space-between;margin:6px auto 0;max-width:820px;padding:0 4px}
+.route::before{content:"";position:absolute;left:30px;right:30px;top:calc(var(--d) / 2 - 3px);height:6px;background:repeating-linear-gradient(90deg,var(--green) 0 18px,transparent 18px 26px);border-radius:3px}
 .stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0 2px;cursor:pointer;width:20%}
-.stop i{display:grid;place-items:center;width:clamp(42px,11vw,48px);height:clamp(42px,11vw,48px);border-radius:50%;background:#fff;border:3px solid var(--green);font-style:normal;transition:transform .2s,background .2s}
-.stop i svg{width:24px;height:24px}
+.stop i{display:block;width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff;outline:2.5px solid var(--green);box-shadow:0 4px 10px rgba(40,40,30,.18);font-style:normal;transition:transform .2s,outline-color .2s}
+.stop i img{display:block;width:100%;height:100%;object-fit:cover}
 .stop b{font-weight:700;font-size:clamp(10.5px,2.9vw,12.5px);letter-spacing:.02em;text-transform:uppercase;line-height:1.2;text-align:center}
-.stop[aria-selected=true] i{background:var(--green);color:#fff;transform:scale(1.12)}
-.stop[aria-selected=true] b{color:var(--greenT)}
+.stop[aria-selected=true] i{outline:3.5px solid var(--red);transform:scale(1.14)}
+.stop:not([aria-selected=true]) i img{filter:saturate(.75)}
+.stop[aria-selected=true] b{color:var(--red)}
 .reg{margin-top:24px;background:var(--white);border:2px solid var(--green);padding:22px}
 .reg h3{margin:0;font:400 clamp(22px,5vw,28px)/1.15 "Bodoni Moda",Georgia,serif}
 .reg>p{margin:6px 0 18px;color:var(--ink2);max-width:62ch}
@@ -157,7 +185,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .more{text-align:center;margin-top:30px}
 /* café */
 .cafe{display:grid;gap:30px}
-@media (min-width:860px){.cafe{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.cup{margin:0 auto;width:100%;max-width:340px;transform:rotate(-1.5deg)}
+.cafr{display:grid;gap:24px;align-content:start}
+@media (min-width:860px){.cafe{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:48px}.cup{max-width:none}}
 .origin{background:var(--white);border:2px solid var(--green);padding:22px}
 .origin h3{margin:0 0 2px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 .origin .place{margin:0 0 14px;font:400 30px/1.1 "Bodoni Moda",Georgia,serif}
@@ -171,7 +201,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pane{padding:18px 4px 0;min-height:120px}
 .pane p{margin:0;font-size:16px}
 .pane .tip{margin-top:10px;font-size:14px;color:var(--soft);font-style:italic}
-.beans{margin-top:24px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none}
+.beans{margin-top:20px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none}
 .beans .print{padding:5px}
 .beans b{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
 .beans span{display:block;font-size:14px;color:var(--ink2)}
@@ -183,8 +213,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .score b{display:block;font:400 64px/1 "Bodoni Moda",Georgia,serif}
 .stars{display:block;margin:8px auto 6px;width:140px;height:24px;background:linear-gradient(90deg,#e7a817 var(--pct),#cfcfcf var(--pct));-webkit-mask:var(--star) 0 0/28px 24px repeat-x;mask:var(--star) 0 0/28px 24px repeat-x}
 .score small{display:block;font-size:13px;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.tags li{padding:7px 13px;border:1.5px solid var(--green);background:var(--white);font-weight:600;font-size:14px}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 20px;margin:0;padding:0;list-style:none}
+.tags li{display:flex;align-items:center;gap:10px;padding:5px 0;font-weight:600;font-size:15px;border-bottom:1px dotted #b9b9b5}
+.tags li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1c6c9,#b8323f 60%);box-shadow:0 0 0 1.5px #8e2432}
 .rate p{margin:0 0 14px;color:var(--ink2)}
 .rate .btn{margin-top:18px}
 /* local */
@@ -279,6 +310,11 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,161,83,.45);b
   <symbol id="i-camara" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
 </svg>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-olla" viewBox="0 0 48 48"><path d="M9 21h30v11a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8z"/><path d="M5 21h38M9 25H5M39 25h4"/><path d="M18 7c-2 2.6 2 4.6 0 8M24 5c-2 2.6 2 4.6 0 8M30 7c-2 2.6 2 4.6 0 8"/></symbol>
+  <symbol id="i-corazon" viewBox="0 0 48 48"><path d="M24 40s-15-9-15-19.5A8.5 8.5 0 0 1 24 15a8.5 8.5 0 0 1 15 5.5C39 31 24 40 24 40z"/></symbol>
+  <symbol id="i-moneda" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M29 18.5c-1.2-1.6-3-2.5-5-2.5-3 0-5 1.6-5 4s2.2 3.3 5 4 5 1.7 5 4.3-2 4.2-5 4.2c-2.2 0-4-.9-5.3-2.6M24 12.5V16M24 32v3.5"/></symbol>
+</svg>
 <nav class="nav" aria-label="Secciones">
   <div class="navin">
     <div class="chips" id="chips">
@@ -314,6 +350,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,161,83,.45);b
 
 <main>
 <section class="sec" id="historia">
+  <div class="br l sb" aria-hidden="true"><div class="sw"><svg viewBox="0 0 770 580"><use href="#brimg" transform="matrix(-0.9706 -0.0002 -0.0002 0.9706 736.9498 -52.1835)"/></svg></div></div>
   <div class="in">
     <div class="hd"><h2 class="box">Nuestro nombre</h2>
       <p class="lede">Una fecha que es fiesta en dos países.</p></div>
@@ -331,11 +368,15 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,161,83,.45);b
       </article>
     </div>
     <div class="story">
-      <p class="q">Un rincón de Colombia en el Microcentro porteño.</p>
       <p>Somos un café restaurante colombiano con esencia caleña, la del Valle del Cauca. Cocinamos los platos de siempre, como la bandeja paisa, el sancocho, la chuleta valluna, los patacones y las arepas, servimos café colombiano y preparamos jugos con frutas de allá: lulo, maracuyá, guanábana, mora y tomate de árbol.</p>
       <p>Nuestra mesa es para quienes extrañan el sabor de su tierra y para quienes quieren conocerlo por primera vez. Hacemos envíos dentro de Capital y reservamos el local para eventos.</p>
     </div>
   </div>
+</section>
+
+<section class="mural" aria-label="Mural del local">
+  <img src="fotos/mural-banda.webp" alt="Mural del local: un pájaro amarillo junto a un racimo de plátanos" width="1280" height="600" loading="lazy" decoding="async">
+  <blockquote><p>Un rincón de Colombia en el Microcentro porteño.</p><footer>Paraguay 555</footer></blockquote>
 </section>
 
 <section class="sec" id="esencia">
@@ -367,45 +408,55 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,161,83,.45);b
       <h3 class="vals-h">Lo que nos importa</h3>
       <p class="vals-n">Es también lo que más destacan quienes nos visitan.</p>
       <div><svg class="ic" aria-hidden="true"><use href="#i-carta"/></svg><h3>Porciones abundantes</h3><p>Platos para quedar satisfecho, como en casa.</p></div>
-      <div><svg class="ic" aria-hidden="true"><use href="#i-desayuno"/></svg><h3>Sabor casero</h3><p>Recetas de la tierrita, con la sazón de siempre.</p></div>
-      <div><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><h3>Atención cercana</h3><p>Te recibimos con calidez y te ayudamos a elegir si es tu primera vez con la comida colombiana.</p></div>
-      <div><svg class="ic" aria-hidden="true"><use href="#i-mecato"/></svg><h3>Precios justos</h3><p>Comer bien sin gastar de más, con menú del día y promos.</p></div>
-      <div><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><h3>Colombia y Argentina en la misma mesa</h3><p>Un lugar de encuentro para la comunidad colombiana y para quien quiera conocerla.</p></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-olla"/></svg><h3>Sabor casero</h3><p>Recetas de la tierrita, con la sazón de siempre.</p></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-corazon"/></svg><h3>Atención cercana</h3><p>Te recibimos con calidez y te ayudamos a elegir si es tu primera vez con la comida colombiana.</p></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-moneda"/></svg><h3>Precios justos</h3><p>Comer bien sin gastar de más, con menú del día y promos.</p></div>
+      <div><span class="flags" aria-hidden="true"><i class="co"></i><i class="ar"></i></span><h3>Colombia y Argentina en la misma mesa</h3><p>Un lugar de encuentro para la comunidad colombiana y para quien quiera conocerla.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="recorrido">
   <div class="in">
-    <div class="hd"><h2 class="box">De dónde viene cada plato</h2>
-      <p class="lede">Un recorrido por Colombia, de la costa al Valle. Tocá una región para ver sus platos en nuestra carta.</p></div>
+    <div class="hd"><h2 class="box">Mapa de sabores</h2>
+      <p class="lede">Cada plato tiene su región. Tocá una parada del recorrido, de la costa al Valle, y mirá qué traemos de allá.</p></div>
     <div class="route" role="tablist" aria-label="Regiones de Colombia" id="route"></div>
     <div class="reg" role="tabpanel" id="reg" aria-live="polite"></div>
   </div>
 </section>
 
 <section class="sec" id="platos">
+  <div class="br r sb" aria-hidden="true"><div class="sw"><svg viewBox="0 0 770 580"><use href="#brimg" transform="matrix(-0.9706 -0.0002 -0.0002 0.9706 736.9498 -52.1835)"/></svg></div></div>
   <div class="in">
     <div class="hd"><h2 class="box">Clásicos de la casa</h2>
       <p class="lede">Algunos de los platos que nos representan. Tocá uno para verlo en la carta.</p></div>
     <div class="cards" id="cards"></div>
-    <div class="mdd">
-      <div>
-        <h3>Menú del día</h3>
-        <p>Sopa de la casa, un seco con sus acompañamientos y bebida, a buen precio. Cambia todos los días.</p>
-        <p class="note">Preguntá el de hoy por WhatsApp</p>
-      </div>
-      <a class="btn g" id="mddBtn" href="https://wa.me/5491127310775"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>¿Qué hay hoy?</a>
-    </div>
     <p class="more"><a class="btn" data-carta="" href="https://felisrucci.github.io/Carta-20-de-julio/"><svg class="ic" aria-hidden="true"><use href="#i-carta"/></svg>Ver la carta completa</a></p>
   </div>
 </section>
 
+<section class="chalk" id="menu-del-dia" aria-labelledby="mddT">
+  <div class="cin">
+    <h2 class="cbox" id="mddT">Menú del día</h2>
+    <p class="hand">Comida casera, a buen precio, de lunes a sábado</p>
+    <ul class="clist">
+      <li>Sopa de la casa</li>
+      <li>Seco del día<small>con sus acompañamientos</small></li>
+      <li>Bebida</li>
+    </ul>
+    <p class="when">Cambia todos los días, preguntá cuál es el de hoy</p>
+    <a class="btn g" id="mddBtn" href="https://wa.me/5491127310775"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>¿Qué hay hoy?</a>
+  </div>
+</section>
+
 <section class="sec" id="cafe">
+  <div class="br l sb" aria-hidden="true"><div class="sw"><svg viewBox="0 0 770 580"><use href="#brimg" transform="matrix(-0.9706 -0.0002 -0.0002 0.9706 736.9498 -52.1835)"/></svg></div></div>
   <div class="in">
     <div class="hd"><h2 class="box">Cafetería</h2>
       <p class="lede">Café colombiano de verdad, en pequeño o grande, desde $&nbsp;3.500.</p></div>
     <div class="cafe">
+      <figure class="print cup"><img src="fotos/cafe-taza.webp" alt="Taza de café con leche de la casa" width="500" height="500" loading="lazy" decoding="async"><figcaption>Un café de la casa</figcaption></figure>
+      <div class="cafr">
       <div class="origin">
         <h3>Cuerpo de café</h3>
         <p class="place">Cundinamarca, Colombia</p>
@@ -427,6 +478,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,161,83,.45);b
           <span class="print"><img src="fotos/cafe-tolima-en-grano.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
           <span><b>Café Tolima en grano</b><span>Paquete de 250 g para llevar. Origen Tolima, con notas de cacao.</span><em>$&nbsp;25.000</em></span>
         </a>
+      </div>
       </div>
     </div>
   </div>
@@ -453,6 +505,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,161,83,.45);b
 </section>
 
 <section class="sec" id="local">
+  <div class="br r sb" aria-hidden="true"><div class="sw"><svg viewBox="0 0 770 580"><use href="#brimg" transform="matrix(-0.9706 -0.0002 -0.0002 0.9706 736.9498 -52.1835)"/></svg></div></div>
   <div class="in">
     <div class="hd"><h2 class="box">El local</h2>
       <p class="lede">Así se ve el 20 de Julio por dentro y por fuera.</p></div>
@@ -497,6 +550,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(110,161,83,.45);b
 </section>
 
 <section class="sec" id="reservas">
+  <div class="br l sb" aria-hidden="true"><div class="sw"><svg viewBox="0 0 770 580"><use href="#brimg" transform="matrix(-0.9706 -0.0002 -0.0002 0.9706 736.9498 -52.1835)"/></svg></div></div>
   <div class="in">
     <div class="hd"><h2 class="box">Reservas y pedidos</h2>
       <p class="lede">Completá los datos y te armamos el mensaje para mandarnos por WhatsApp.</p></div>
@@ -568,15 +622,15 @@ const CLASICOS = [
   {id: 'torta-tres-leches', n: 'Torta tres leches', p: 9000, d: 'Con leche fresca, crema y leche condensada.'}
 ];
 const REGIONES = [
-  {k: 'caribe', n: 'Costa Caribe', c: 'Caribe', ic: 'arepa', t: 'Del mar Caribe vienen el pescado frito con patacón y la arepa de huevo. De esa región es también el sombrero vueltiao de nuestro logo.',
+  {k: 'caribe', n: 'Costa Caribe', c: 'Caribe', ic: 'arepa', img: 'pescado-frito', t: 'Del mar Caribe vienen el pescado frito con patacón y la arepa de huevo. De esa región es también el sombrero vueltiao de nuestro logo.',
    p: [{id: 'pescado-frito', n: 'Pescado frito', p: 26000, f: 1}, {id: 'arepa-de-huevo', n: 'Arepa de huevo', p: 4000}]},
-  {k: 'antioquia', n: 'Antioquia', c: 'Antioquia', ic: 'carta', t: 'La tierra paisa, de los platos abundantes: la bandeja paisa y el calentado del desayuno.',
+  {k: 'antioquia', n: 'Antioquia', c: 'Antioquia', ic: 'carta', img: 'bandeja-paisa', t: 'La tierra paisa, de los platos abundantes: la bandeja paisa y el calentado del desayuno.',
    p: [{id: 'bandeja-paisa', n: 'Bandeja paisa', p: 30000, f: 1}, {id: 'calentado-de-frijoles', n: 'Calentado de frijoles', p: 16000, f: 1}]},
-  {k: 'bogota', n: 'Bogotá y Cundinamarca', c: 'Bogotá', ic: 'cafe', t: 'De la sabana vienen el caldo de costilla para levantar el día, la sobrebarriga y el café que servimos en taza.',
-   p: [{id: 'caldo-de-costilla', n: 'Caldo de costilla', p: 16000}, {id: 'sobrebarriga-guisada', n: 'Sobrebarriga guisada', p: 26000}, {id: 'cafeteria', n: 'Café de Cundinamarca', p: 3500, desde: 1, ic: 'cafe'}]},
-  {k: 'tolima', n: 'Tolima', c: 'Tolima', ic: 'aguacate', t: 'Tierra del tamal envuelto en hoja de plátano y del café en grano que vendemos para llevar.',
+  {k: 'bogota', n: 'Bogotá y Cundinamarca', c: 'Bogotá', ic: 'cafe', img: 'cafe-taza', t: 'De la sabana vienen el caldo de costilla para levantar el día, la sobrebarriga y el café que servimos en taza.',
+   p: [{id: 'caldo-de-costilla', n: 'Caldo de costilla', p: 16000}, {id: 'sobrebarriga-guisada', n: 'Sobrebarriga guisada', p: 26000}, {id: 'cafeteria', n: 'Café de Cundinamarca', p: 3500, desde: 1, img: 'cafe-taza'}]},
+  {k: 'tolima', n: 'Tolima', c: 'Tolima', ic: 'aguacate', img: 'cafe-tolima-en-grano', t: 'Tierra del tamal envuelto en hoja de plátano y del café en grano que vendemos para llevar.',
    p: [{id: 'tamal-tolimense', n: 'Tamal tolimense', p: 18000}, {id: 'cafe-tolima-en-grano', n: 'Café Tolima en grano', p: 25000, f: 1}]},
-  {k: 'valle', n: 'Valle del Cauca', c: 'Valle', ic: 'empanada', t: 'Nuestra esencia caleña. De Cali y el Valle vienen la chuleta valluna, el aborrajado y la marranita.',
+  {k: 'valle', n: 'Valle del Cauca', c: 'Valle', ic: 'empanada', img: 'chuleta-valluna', t: 'Nuestra esencia caleña. De Cali y el Valle vienen la chuleta valluna, el aborrajado y la marranita.',
    p: [{id: 'chuleta-valluna', n: 'Chuleta valluna', p: 24000, f: 1}, {id: 'aborrajado', n: 'Aborrajado', p: 4500, f: 1}, {id: 'marranita', n: 'Marranita', p: 4500, f: 1}]}
 ];
 const METODOS = {
@@ -601,12 +655,12 @@ $('#cards').innerHTML = CLASICOS.map(d => `<a class="card" href="${link(d.id)}">
 
 /* recorrido por regiones */
 const route = $('#route'), reg = $('#reg');
-route.innerHTML = REGIONES.map(r => `<button class="stop" type="button" role="tab" id="s-${r.k}" aria-controls="reg" aria-selected="false" data-r="${r.k}"><i>${icon(r.ic)}</i><b>${esc(r.c)}</b></button>`).join('');
+route.innerHTML = REGIONES.map(r => `<button class="stop" type="button" role="tab" id="s-${r.k}" aria-controls="reg" aria-selected="false" data-r="${r.k}"><i><img src="fotos/${r.img}.webp" alt="" width="400" height="400" decoding="async"></i><b>${esc(r.c)}</b></button>`).join('');
 function pickRegion(k, focus) {
   const r = REGIONES.find(x => x.k === k) || REGIONES[4];
   route.querySelectorAll('.stop').forEach(b => { const on = b.dataset.r === r.k; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
   reg.setAttribute('aria-labelledby', 's-' + r.k);
-  reg.innerHTML = `<h3>${esc(r.n)}</h3><p>${esc(r.t)}</p><div class="dishes">${r.p.map(d => `<a class="dish" href="${link(d.id)}"><span class="ph">${d.f ? `<img src="fotos/${d.id}.webp" alt="" width="800" height="800" loading="lazy" decoding="async">` : icon(d.ic || r.ic)}</span><b>${esc(d.n)}</b><em>${d.desde ? 'desde ' : ''}${money(d.p)}</em><span>Ver en la carta</span></a>`).join('')}</div>`;
+  reg.innerHTML = `<h3>${esc(r.n)}</h3><p>${esc(r.t)}</p><div class="dishes">${r.p.map(d => `<a class="dish" href="${link(d.id)}"><span class="ph">${d.f || d.img ? `<img src="fotos/${d.img || d.id}.webp" alt="" width="800" height="800" loading="lazy" decoding="async">` : icon(d.ic || r.ic)}</span><b>${esc(d.n)}</b><em>${d.desde ? 'desde ' : ''}${money(d.p)}</em><span>Ver en la carta</span></a>`).join('')}</div>`;
 }
 route.addEventListener('click', e => { const b = e.target.closest('.stop'); if (b) pickRegion(b.dataset.r); });
 route.addEventListener('keydown', e => {
@@ -730,7 +784,7 @@ const io = new IntersectionObserver(es => {
     if (a) chips.scrollTo({left: a.offsetLeft - 60, behavior: 'smooth'});
   });
 }, {rootMargin: '-45% 0px -50% 0px'});
-document.querySelectorAll('#inicio, main section').forEach(s => io.observe(s));
+navLinks.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean).forEach(s => io.observe(s));
 }
 </script>
 </body>
