@@ -131,7 +131,10 @@ a{color:inherit}
 .pc{width:72px;text-align:right;flex:none}
 .colh .pc{font-size:11.5px;font-weight:700;white-space:nowrap}
 .pr small{font-weight:400;color:var(--soft);font-size:12.5px}
-.th{width:48px;height:48px;object-fit:cover;align-self:center;flex:none;border:2px solid #fff;outline:1.5px solid var(--green)}
+.th{display:block;width:60px;height:60px;object-fit:cover;background:#fff;border:2.5px solid #fff;outline:1.5px solid var(--green);box-shadow:0 3px 6px rgba(40,40,30,.16)}
+.row.hf{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:13px;align-items:start}
+.row.hf>.th{grid-row:1/span 3;margin-top:1px}
+.row.hf>:not(.th){grid-column:2}
 .tag{display:inline-block;margin-left:7px;font:700 10.5px/1 "Open Sans",sans-serif;letter-spacing:.06em;color:var(--red);vertical-align:2px;white-space:nowrap}
 .ds{display:block;margin-top:2px;font-size:14px;line-height:1.45;color:var(--ink2);max-width:64ch}
 .rg{display:block;margin-top:3px;font-size:12.5px;font-style:italic;color:var(--greenT);font-weight:600}
@@ -157,9 +160,21 @@ a{color:inherit}
 @media (min-width:760px){.sheet{align-items:center}.panel{border:3px solid var(--green);max-height:88vh;transform:translateY(20px);opacity:0}}
 .xbtn{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border:2px solid var(--green);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .ph{position:relative;margin:16px 16px 0;aspect-ratio:4/3;border:2px solid var(--green);background:#fff;padding:8px;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph.none{background:var(--white);display:grid;place-items:center}
-.ph.none>.ic{width:96px;height:96px;stroke-width:1.4;color:var(--ink)}
+.ph.pics{aspect-ratio:auto;height:min(calc(min(100vw,540px) - 32px),58vh);height:min(calc(min(100vw,540px) - 32px),58svh);box-shadow:0 6px 16px rgba(40,40,30,.14)}
+.gal{display:flex;width:100%;height:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;background:#f4f3ef}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;min-width:0;object-fit:cover;display:block;scroll-snap-align:start;opacity:0;transition:opacity .35s}
+.gal img.ok{opacity:1}
+.gnav{position:absolute;top:50%;z-index:2;width:40px;height:40px;margin-top:-20px;border:2px solid var(--green);background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.gnav.prev{left:14px}.gnav.next{right:14px}.gnav.next .ic{transform:scaleX(-1)}
+.gnav .ic{width:20px;height:20px}
+.dots{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.dots i.on{background:#fff}
+@media (prefers-reduced-motion:reduce){.gal img{transition:none}}
+.ph.none{background:var(--white);display:grid;place-items:center;aspect-ratio:auto;height:150px}
+.ph.none .br{--w:34%}
+.ph.none>.ic{width:72px;height:72px;stroke-width:1.4;color:var(--ink)}
 .ph .cap{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-style:italic;font-size:12.5px;color:var(--soft)}
 .sbd{padding:16px 20px 26px}
 .sbd h2{margin:0;font:800 20px/1.25 "Open Sans",sans-serif;text-transform:uppercase;letter-spacing:.01em}
@@ -182,6 +197,11 @@ a{color:inherit}
 .contact .ic{width:22px;height:22px}
 .c-pin{color:var(--red)}.c-wa{color:#2e9b48}.c-ig{color:#8a3ab9}
 .ev{position:relative;z-index:1;margin-top:26px;max-width:520px}
+.fgrid{position:relative;z-index:1;display:grid;gap:26px}
+@media (min-width:760px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:start}}
+.local{margin:0;max-width:320px;transform:rotate(-1.2deg)}
+.local img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:7px solid #fff;outline:1.5px solid var(--green);box-shadow:0 8px 18px rgba(40,40,30,.18)}
+.local figcaption{margin-top:10px;font:italic 400 15px/1.3 "Bodoni Moda",Georgia,serif;color:var(--ink2)}
 .ev h2{display:inline-block;border:2px solid var(--green);padding:4px 14px 3px;margin:0;font:400 18px/1.2 "Bodoni Moda",Georgia,serif;text-transform:uppercase;letter-spacing:.06em}
 .ev p{margin:10px 0 12px;color:var(--ink2);font-size:14.5px;max-width:44ch}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;background:var(--green);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
@@ -259,6 +279,7 @@ a{color:inherit}
   <footer class="foot">
    <div class="fwrap">
     <div class="rule"></div>
+    <div class="fgrid"><div>
     <ul class="contact">
       <li><a href="https://maps.app.goo.gl/ui2ZGkp1tdz6ELkj8"><svg class="ic c-pin" aria-hidden="true"><use href="#i-pin"/></svg>Paraguay 555, Microcentro</a></li>
       <li><a href="https://wa.me/5491127310775"><svg class="ic c-wa" aria-hidden="true"><use href="#i-chat"/></svg>11 2731 0775</a></li>
@@ -270,6 +291,9 @@ a{color:inherit}
       <p>Reservamos el local para tu evento. También hacemos envíos dentro de Capital.</p>
       <a class="btn" href="https://wa.me/5491127310775?text=Hola%2C%20quiero%20consultar%20por%20una%20reserva%20para%20un%20evento."><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Escribir por WhatsApp</a><br>
       <a class="lnk" href="https://www.pedidosya.com.ar/restaurantes/Buenos+Aires/20-de-julio-comidas-colombianas-594da825-aa22-4503-81f6-f0b4f1a645d7-menu">Pedir con envío por PedidosYa</a>
+    </div>
+    </div>
+    <figure class="local"><img src="fotos/local.webp" alt="Frente del 20 de Julio, restaurante y cafetería en Paraguay 555" width="800" height="800" loading="lazy" decoding="async"><figcaption>Así nos encontrás en Paraguay 555</figcaption></figure>
     </div>
     <p class="origin">Nos llamamos como el día en que Colombia dio su grito de independencia: el 20 de julio de 1810.</p>
     <p class="fine">Precios en pesos argentinos.</p>
@@ -523,6 +547,7 @@ const icon = k => `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg
 const short = r => r ? r.replace(/^(del|de la|de)\s+/, '') : '';
 const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const FOTOS = {"aborrajado":["aborrajado"],"arepa-de-jamon-y-queso":["arepa-de-jamon-y-queso"],"arepa-de-pollo":["arepa-de-pollo","arepa-de-pollo-2"],"arepa-especial":["arepa-especial"],"arepa-ranchera":["arepa-ranchera"],"arroz-con-pollo":["arroz-con-pollo","arroz-con-pollo-2"],"bandeja-de-lentejas":["bandeja-de-lentejas"],"bandeja-paisa":["bandeja-paisa"],"bistec-de-carne":["bistec-de-carne"],"brazo-de-reina":["brazo-de-reina"],"bunuelo":["bunuelo"],"cafe-tolima-en-grano":["cafe-tolima-en-grano"],"calentado-de-frijoles":["calentado-de-frijoles"],"carne-o-pollo-desmechado":["carne-o-pollo-desmechado"],"cheesecake-de-maracuya":["cheesecake-de-maracuya"],"chuleta-valluna":["chuleta-valluna","chuleta-valluna-2"],"fresa":["fresa"],"hamburguesa-americana":["hamburguesa-americana"],"hamburguesa-sencilla":["hamburguesa-sencilla"],"marranita":["marranita"],"mazorcada":["mazorcada"],"patacon-20-de-julio":["patacon-20-de-julio"],"patacon-de-pollo":["patacon-de-pollo"],"perro-especial":["perro-especial"],"pescado-frito":["pescado-frito","pescado-frito-2","pescado-frito-3"],"picada-colombiana":["picada-colombiana"],"porcion-de-patacon-pisao":["porcion-de-patacon-pisao"],"salchipapa-20-de-julio":["salchipapa-20-de-julio"],"salchipapa-especial":["salchipapa-especial"],"sancocho-de-pollo-o-carne":["sancocho-de-pollo-o-carne"],"sudado-de-pollo-o-carne":["sudado-de-pollo-o-carne","sudado-de-pollo-o-carne-2","sudado-de-pollo-o-carne-3"],"tequenos":["tequenos"],"torta-tres-leches":["torta-tres-leches"]};
 const ITEMS = [], BYID = {};
 const CATID = new Set(CATS.map(c => c.id));
 CATS.forEach(c => {
@@ -531,6 +556,7 @@ CATS.forEach(c => {
     let id = slug(it.n);
     while (BYID[id] || CATID.has(id)) id += '-2';
     it.id = id; it.cat = c; it.grp = g; BYID[id] = it; ITEMS.push(it); c.count++;
+    if (FOTOS[id]) it.f = FOTOS[id];
   }));
 });
 
@@ -545,7 +571,7 @@ function prices(it) {
 }
 function row(it, withCat) {
   const sub = withCat ? it.cat.n : (short(it.r) ? 'Típico ' + it.r : '');
-  return `<li><button class="row" type="button" data-id="${it.id}"><span class="top2">${it.f ? `<img class="th" src="${esc(it.f)}" alt="" loading="lazy">` : ''}<span class="nm">${esc(withCat ? it.n : (it.k || it.n))}${it.t ? `<span class="tag">${esc(it.t)}</span>` : ''}</span><span class="lead" aria-hidden="true"></span>${prices(it)}</span>${(it.d || it.x) ? `<span class="ds">${esc(it.d || it.x)}</span>` : ''}${sub ? `<span class="rg">${esc(sub)}</span>` : ''}</button></li>`;
+  return `<li><button class="row${it.f ? ' hf' : ''}" type="button" data-id="${it.id}">${it.f ? `<img class="th" src="fotos/${it.f[0]}-t.webp" alt="" width="160" height="160" loading="lazy" decoding="async">` : ''}<span class="top2"><span class="nm">${esc(withCat ? it.n : (it.k || it.n))}${it.t ? `<span class="tag">${esc(it.t)}</span>` : ''}</span><span class="lead" aria-hidden="true"></span>${prices(it)}</span>${(it.d || it.x) ? `<span class="ds">${esc(it.d || it.x)}</span>` : ''}${sub ? `<span class="rg">${esc(sub)}</span>` : ''}</button></li>`;
 }
 
 const grid = $('#grid'), results = $('#results'), home = $('#home'), catv = $('#catv');
@@ -554,7 +580,7 @@ grid.innerHTML = CATS.map(c => `<button class="tile${c.feat ? ' feat' : ''}" typ
 chips.innerHTML = CATS.map(c => `<button class="chip" type="button" data-chip="${c.id}">${icon(c.ic)}<span>${esc(c.n)}</span></button>`).join('');
 
 function renderCat(c) {
-  catTop.innerHTML = `<header class="chead">${BRANCH('l')}${BRANCH('r')}${CG}<div><h2 class="box" id="catTitle" tabindex="-1">${esc(c.n)}</h2></div><p>${esc(c.intro)}</p><p class="hint">${icon('toque')}Tocá un plato para ver la foto y la descripción.</p></header>`;
+  catTop.innerHTML = `<header class="chead">${BRANCH('l')}${BRANCH('r')}${CG}<div><h2 class="box" id="catTitle" tabindex="-1">${esc(c.n)}</h2></div><p>${esc(c.intro)}</p><p class="hint">${icon('toque')}Tocá un plato para ver ${c.g.some(g => g.items.some(i => i.f)) ? 'la foto y ' : ''}la descripción.</p></header>`;
   catBody.className = 'cat' + (c.g.length > 1 && !c.coffee ? ' two' : '');
   catBody.innerHTML = `<div class="groups">${c.g.map(g => `<section class="grp${g.tbl ? ' tbl' : ''}">${(g.h || g.note) ? `<div class="gh">${g.h ? `<h3>${esc(g.h)}</h3>` : ''}${g.note ? `<p class="note">${esc(g.note)}</p>` : ''}</div>` : ''}${g.cols ? `<div class="colh" aria-hidden="true">${g.cols.map(x => `<span class="pc">${esc(x)}</span>`).join('')}</div>` : ''}<ul class="rows">${g.items.map(it => row(it)).join('')}</ul>${g.methods ? CUERPO + METHODS : ''}</section>`).join('')}</div>
 <button class="allc" type="button" data-home>${icon('grid')}Ver todas las categorías</button>`;
@@ -589,7 +615,8 @@ function openSheet(it) {
   if (!sheet.hidden && sheet.dataset.id === it.id) return;
   if (sheet.hidden) lastFocus = document.activeElement;
   sheet.dataset.id = it.id;
-  shBody.innerHTML = `<div class="ph${it.f ? '' : ' none'}">${it.f ? `<img src="${esc(it.f)}" alt="${esc(it.n)}">` : `${BRANCH('l')}${icon(it.cat.ic)}`}</div>
+  const pics = it.f || [];
+  shBody.innerHTML = `${pics.length ? `<div class="ph pics"><div class="gal" id="gal">${pics.map((p, i) => `<img src="fotos/${p}.webp" alt="${esc(it.n)}${pics.length > 1 ? `, foto ${i + 1} de ${pics.length}` : ''}" width="800" height="800" decoding="async"${i ? ' loading="lazy"' : ''}>`).join('')}</div>${pics.length > 1 ? `<button class="gnav prev" type="button" data-g="-1" aria-label="Foto anterior">${icon('atras')}</button><button class="gnav next" type="button" data-g="1" aria-label="Foto siguiente">${icon('atras')}</button><div class="dots" aria-hidden="true">${pics.map((p, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}</div>` : `<div class="ph none">${BRANCH('l')}${icon(it.cat.ic)}</div>`}
 <div class="sbd"><h2 id="shName">${esc(it.n)}${it.t ? `<span class="tag">${esc(it.t)}</span>` : ''}</h2>
 ${it.r ? `<p class="reg">Típico ${esc(it.r)}</p>` : ''}
 ${priceBlock(it)}
@@ -598,8 +625,19 @@ ${it.d ? `<p class="comp">${esc(it.d)}</p>` : ''}
 ${it.grp.note ? `<p class="snote">${esc(it.grp.note)}</p>` : ''}</div>`;
   sheet.hidden = false; document.body.classList.add('lock');
   $('.panel', sheet).scrollTop = 0;
+  shBody.querySelectorAll('.gal img').forEach(im => { const ok = () => im.classList.add('ok'); if (im.complete && im.naturalWidth) ok(); else { im.addEventListener('load', ok); im.addEventListener('error', ok); } });
+  const gal = $('#gal');
+  if (gal && gal.children.length > 1) {
+    const dots = shBody.querySelectorAll('.dots i');
+    gal.addEventListener('scroll', () => { const k = Math.round(gal.scrollLeft / gal.clientWidth); dots.forEach((d, i) => d.classList.toggle('on', i === k)); }, {passive: true});
+  }
   requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('on')));
   $('#shClose').focus({preventScroll: true});
+}
+function slide(d) {
+  const gal = $('#gal'); if (!gal || gal.children.length < 2) return;
+  const n = gal.children.length, k = (Math.round(gal.scrollLeft / gal.clientWidth) + d + n) % n;
+  gal.scrollTo({left: k * gal.clientWidth, behavior: reduce ? 'auto' : 'smooth'});
 }
 function closeSheet() {
   if (sheet.hidden) return;
@@ -632,6 +670,7 @@ window.addEventListener('hashchange', () => {
 document.addEventListener('click', e => {
   const t = e.target;
   if (t.closest('[data-close]')) { const it = BYID[sheet.dataset.id]; back(it ? it.cat.id : ''); return; }
+  const gn = t.closest('[data-g]'); if (gn) { slide(+gn.dataset.g); return; }
   const r = t.closest('[data-id]'); if (r) { go(r.dataset.id); return; }
   const c = t.closest('[data-cat]'); if (c) { go(c.dataset.cat); return; }
   const ch = t.closest('[data-chip]'); if (ch) { if (!current || ch.dataset.chip !== current.id) swap(ch.dataset.chip); return; }
@@ -640,6 +679,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (sheet.hidden) return;
   if (e.key === 'Escape') $('#shClose').click();
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') slide(e.key === 'ArrowRight' ? 1 : -1);
   if (e.key === 'Tab') { e.preventDefault(); $('#shClose').focus(); }
 });
 
